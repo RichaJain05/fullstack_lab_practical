@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">Course Management</a>
+      <div class="nav-links">
+        <% if (userName) { %>
+          <span class="user-name">Welcome, <%= userName %></span>
+          <a href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <% if (typeof message !== 'undefined') { %>
+      <div class="message"><%= message %></div>
+    <% } %>
+
+    <% if (course) { %>
+      <div class="course-detail">
+        <div class="course-image-large">
+          <img src="<%= course.image %>" alt="<%= course.courseName %>">
+        </div>
+        
+        <div class="course-details-info">
+          <h1><%= course.courseName %></h1>
+          
+          <div class="detail-row">
+            <strong>Price:</strong>
+            <span>Rs. <%= course.price %></span>
+          </div>
+
+          <div class="detail-row">
+            <strong>Duration:</strong>
+            <span><%= course.duration %></span>
+          </div>
+
+          <div class="detail-row">
+            <strong>Start Date:</strong>
+            <span><%= new Date(course.courseStartDate).toLocaleDateString() %></span>
+          </div>
+
+          <div class="actions">
+            <% if (userName) { %>
+              <a href="/courses/<%= course._id %>/edit" class="btn">Edit Course</a>
+              <a href="/courses/<%= course._id %>/delete" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete Course</a>
+            <% } %>
+            <a href="/courses" class="btn">Back to Courses</a>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">Course Management</a>
+      <div class="nav-links">
+        <% if (userName) { %>
+          <span class="user-name">Welcome, <%= userName %></span>
+          <a href="/logout">Logout</a>
+          <a href="/courses/new" class="btn-small">Add Course</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>All Courses</h1>
+    
+    <% if (typeof message !== 'undefined') { %>
+      <div class="message"><%= message %></div>
+    <% } %>
+
+    <% if (courses && courses.length > 0) { %>
+      <div class="courses-grid">
+        <% courses.forEach(course => { %>
+          <div class="course-card">
+            <div class="course-image">
+              <img src="<%= course.image %>" alt="<%= course.courseName %>">
+            </div>
+            <div class="course-info">
+              <h3><%= course.courseName %></h3>
+              <p><strong>Price:</strong> Rs. <%= course.price %></p>
+              <p><strong>Duration:</strong> <%= course.duration %></p>
+              <p><strong>Start Date:</strong> <%= new Date(course.courseStartDate).toLocaleDateString() %></p>
+              <a href="/courses/<%= course._id %>" class="btn">View Details</a>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <p>No courses available.</p>
+    <% } %>
+  </div>
+</body>
+</html>

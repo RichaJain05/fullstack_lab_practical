@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Course</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">Course Management</a>
+      <div class="nav-links">
+        <% if (userName) { %>
+          <span class="user-name">Welcome, <%= userName %></span>
+          <a href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="form-container">
+      <h1>Create New Course</h1>
+      
+      <% if (typeof message !== 'undefined') { %>
+        <div class="message"><%= message %></div>
+      <% } %>
+
+      <form action="/courses" method="POST">
+        <div class="form-group">
+          <label for="courseName">Course Name:</label>
+          <input type="text" id="courseName" name="courseName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price (Rs.):</label>
+          <input type="number" id="price" name="price" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image URL:</label>
+          <input type="text" id="image" name="image" placeholder="https://example.com/image.jpg" required>
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration:</label>
+          <input type="text" id="duration" name="duration" placeholder="e.g., 6 weeks" required>
+        </div>
+
+        <div class="form-group">
+          <label for="courseStartDate">Course Start Date:</label>
+          <input type="date" id="courseStartDate" name="courseStartDate" required>
+        </div>
+
+        <button type="submit" class="btn">Create Course</button>
+      </form>
+
+      <a href="/courses">Back to Courses</a>
+    </div>
+  </div>
+</body>
+</html>
